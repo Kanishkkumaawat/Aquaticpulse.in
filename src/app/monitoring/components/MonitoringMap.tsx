@@ -75,13 +75,12 @@ export default function MonitoringMap({ weather, airQuality }: Props) {
 
       // Dark ocean tiles
       (L as typeof import('leaflet')).tileLayer(
-        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        {
-          attribution: '© OpenStreetMap © CARTO',
-          subdomains: 'abcd',
-          maxZoom: 19,
-        }
-      ).addTo(map);
+  `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY}`,
+  {
+    attribution: '© OpenStreetMap © CARTO',
+    maxZoom: 19,
+  }
+).addTo(map);
 
       // Pollution zones
       POLLUTION_ZONES.forEach(zone => {
